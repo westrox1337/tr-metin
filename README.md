@@ -2,6 +2,8 @@
 
 Türkçeye doğru metin işlemleri. Bağımlılık yok.
 
+**Tarayıcıda dene:** https://westrox1337.github.io/tr-metin/
+
 Python'un kendi `lower()` / `upper()` fonksiyonları Türkçede yanlış çalışır:
 
 ```python

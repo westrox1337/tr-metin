@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Türkçe metin dönüştür — tr-metin</title>
+<meta name="description" content="Türkçeye doğru büyük/küçük harf, başlık, slug, ASCII dönüşümü ve alfabetik sıralama.">
+<link rel="stylesheet" href="stil.css">
+<link rel="icon" href="data:,">
+</head>
+<body>
+<main>
+  <h1>Türkçe metin dönüştür</h1>
+  <p class="alt">I/ı ve İ/i harflerini doğru çevirir. Çoğu programlama dili "IŞIK" kelimesini "işik" yapar.</p>
+
+  <div class="kart">
+    <label for="metin">Metin</label>
+    <textarea id="metin" spellcheck="false">istanbul'da IŞIK ve ılık hava</textarea>
+    <table aria-live="polite">
+      <tbody>
+        <tr><th scope="row">Küçük harf</th><td id="kucuk"></td></tr>
+        <tr><th scope="row">Büyük harf</th><td id="buyuk"></td></tr>
+        <tr><th scope="row">Başlık</th><td id="baslik"></td></tr>
+        <tr><th scope="row">ASCII</th><td id="ascii"></td></tr>
+        <tr><th scope="row">Slug (URL)</th><td id="slug"></td></tr>
+        <tr><th scope="row" class="soluk">Tarayıcının kendi küçük harfi</th><td id="yanlis" class="soluk"></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="kart">
+    <label for="liste">Alfabetik sırala (her satır bir öğe)</label>
+    <textarea id="liste" spellcheck="false">şeker
+su
+çay
+ceviz
+ılık
+iğne
+Ömer
+ot</textarea>
+    <p class="soluk">Türk alfabesine göre:</p>
+    <p id="sirali" class="sonuc" aria-live="polite"></p>
+  </div>
+
+  <footer>Kaynak kodu ve Python kütüphanesi:
+    <a href="https://github.com/westrox1337/tr-metin">github.com/westrox1337/tr-metin</a></footer>
+</main>
+
+<script src="tr-metin.js"></script>
+<script>
+  const $ = (id) => document.getElementById(id);
+  function donustur() {
+    const s = $("metin").value;
+    $("kucuk").textContent = TrMetin.kucuk(s);
+    $("buyuk").textContent = TrMetin.buyuk(s);
+    $("baslik").textContent = TrMetin.baslik(s);
+    $("ascii").textContent = TrMetin.asciiYap(s);
+    $("slug").textContent = TrMetin.slug(s);
+    $("yanlis").textContent = s.toLowerCase();
+  }
+  function sirala() {
+    const ogeler = $("liste").value.split("\n").map((x) => x.trim()).filter(Boolean);
+    $("sirali").textContent = TrMetin.sirala(ogeler).join(", ");
+  }
+  $("metin").addEventListener("input", donustur);
+  $("liste").addEventListener("input", sirala);
+  donustur(); sirala();
+</script>
+</body>
+</html>
