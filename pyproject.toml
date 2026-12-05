@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tr-metin"
+version = "0.1.0"
+description = "Türkçeye doğru büyük/küçük harf, başlık, slug, ASCII dönüşümü ve alfabetik sıralama."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.9"
+authors = [{ name = "westrox1337" }]
+
+[project.scripts]
+tr-metin = "tr_metin.__main__:main"
+
+[tool.setuptools]
+packages = ["tr_metin"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
